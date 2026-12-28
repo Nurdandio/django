@@ -1,0 +1,15 @@
+{% extends "users/base.html" %}
+
+{% block title %}Your profile | Blog{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Your profile</h1>
+    <p>Signed in as <strong>{{ request.user.username }}</strong>.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save changes</button>
+    </form>
+</section>
+{% endblock %}

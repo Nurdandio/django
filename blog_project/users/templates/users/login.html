@@ -1,0 +1,15 @@
+{% extends "users/base.html" %}
+
+{% block title %}Log in | Blog{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Welcome back</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Log in</button>
+    </form>
+    <p>New here? <a href="{% url 'users:register' %}">Create an account</a>.</p>
+</section>
+{% endblock %}

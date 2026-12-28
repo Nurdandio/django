@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blog{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            font-family: "Montserrat", sans-serif;
+            color: #242424;
+            background: #f7f7f7;
+            --main-color: #A4102A;
+            --gray: #D9D9D9;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; }
+        a { color: var(--main-color); }
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem max(1.5rem, calc((100% - 960px) / 2));
+            background: #fff;
+            border-bottom: 1px solid var(--gray);
+        }
+        .brand { color: var(--main-color); font-weight: 700; text-decoration: none; }
+        .site-nav { display: flex; align-items: center; gap: 1rem; }
+        .site-nav form { margin: 0; }
+        main { width: min(100% - 2rem, 560px); margin: 3rem auto; }
+        .card {
+            padding: 2rem;
+            background: #fff;
+            border: 1px solid var(--gray);
+            border-radius: 15px;
+        }
+        h1 { margin-top: 0; color: var(--main-color); font-size: 1.65rem; }
+        form p { margin: 1.2rem 0; }
+        label { display: block; margin-bottom: .45rem; font-weight: 600; }
+        input {
+            width: 100%;
+            padding: .8rem 1rem;
+            border: 1px solid #D9D9D9;
+            border-radius: 15px;
+            font: inherit;
+        }
+        .helptext, ul.errorlist { display: block; margin-top: .4rem; font-size: .85rem; }
+        ul.errorlist { padding-left: 1.2rem; color: var(--main-color); }
+        button {
+            padding: .8rem 1.2rem;
+            color: #fff;
+            background: var(--main-color);
+            border: 1px solid var(--main-color);
+            border-radius: 15px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .site-nav button { padding: .45rem .8rem; }
+        .messages { padding: 0; list-style: none; }
+        .messages li {
+            margin-bottom: 1rem;
+            padding: .9rem 1rem;
+            background: #fff;
+            border: 1px solid var(--gray);
+            border-radius: 15px;
+        }
+        @media (max-width: 480px) {
+            .site-header { align-items: flex-start; flex-direction: column; }
+            .card { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}">Blog</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'users:profile' %}">Profile</a>
+                <form method="post" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}">Log in</a>
+                <a href="{% url 'users:register' %}">Create account</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
